@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121419" />
+    <meta
+      name="description"
+      content="KNOX — UI/UX Designer Portfolio，专注数字产品体验、界面系统与交互设计。"
+    />
+    <title>KNOX — UI/UX Designer Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              base: '#121419',
+              surface: '#171a21',
+              surfaceAlt: '#1b1f27',
+              line: 'rgba(255,255,255,0.08)',
+              primary: '#e8eaf2',
+              secondary: '#9ca3af',
+              accent: '#7c8cff',
+              accentSoft: 'rgba(124,140,255,0.16)'
+            },
+            boxShadow: {
+              soft: '0 18px 60px rgba(0,0,0,0.28)',
+              glow: '0 0 40px rgba(124,140,255,0.16)'
+            },
+            keyframes: {
+              fadeUp: {
+                '0%': { opacity: '0', transform: 'translateY(24px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' }
+              },
+              scaleIn: {
+                '0%': { opacity: '0', transform: 'scale(0.96)' },
+                '100%': { opacity: '1', transform: 'scale(1)' }
+              }
+            },
+            animation: {
+              fadeUp: 'fadeUp 0.8s ease-out both',
+              scaleIn: 'scaleIn 0.9s ease-out both'
+            }
+          }
+        }
+      };
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background-color: #121419;
+        color: #e8eaf2;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      ::selection {
+        background: rgba(124, 140, 255, 0.3);
+        color: #e8eaf2;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #121419;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+      }
+
+      .no-scroll {
+        overflow: hidden;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.75s ease, transform 0.75s ease;
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-fallback {
+        background-image: linear-gradient(
+            180deg,
+            rgba(18, 20, 25, 0.45),
+            rgba(18, 20, 25, 0.94)
+          ),
+          url('public/images/knox-cover.jpg');
+        background-size: cover;
+        background-position: center;
+      }
+
+      .card-hover {
+        transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-6px);
+        border-color: rgba(124, 140, 255, 0.35);
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, #e8eaf2 0%, #9ca3af 45%, #7c8cff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .nav-link {
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 100%;
+        height: 1px;
+        transform: scaleX(0);
+        transform-origin: right;
+        background: #7c8cff;
+        transition: transform 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    </style>
+  </head>
+
+  <body class="bg-base text-primary antialiased">
+    <!-- Header -->
+    <header
+      id="site-header"
+      class="fixed inset-x-0 top-0 z-50 border-b border-line bg-base/75 backdrop-blur-xl transition-all duration-300"
+    >
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+        <a href="#home" class="group flex items-center gap-3" aria-label="返回首页">
+          <span
+            class="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface text-sm font-bold tracking-widest text-primary shadow-soft transition group-hover:border-accent/40 group-hover:text-accent"
+            >K</span
+          >
+          <span class="hidden text-sm font-semibold tracking-[0.24em] text-primary sm:block"
+            >KNOX</span
+          >
+        </a>
+
+        <nav class="hidden items-center gap-8 md:flex" aria-label="主导航">
+          <a href="#home" class="nav-link text-sm text-secondary transition hover:text-primary">首页</a>
+          <a href="#works" class="nav-link text-sm text-secondary transition hover:text-primary">作品</a>
+          <a href="#about" class="nav-link text-sm text-secondary transition hover:text-primary">关于我</a>
+          <a href="#skills" class="nav-link text-sm text-secondary transition hover:text-primary">技能</a>
+          <a href="#experience" class="nav-link text-sm text-secondary transition hover:text-primary">经历</a>
+          <a
+            href="#contact"
+            class="rounded-full border border-line bg-surface px-5 py-2.5 text-sm text-primary transition hover:border-accent/40 hover:bg-accentSoft hover:shadow-glow"
+            >开始合作</a
+          >
+        </nav>
+
+        <button
+          id="menu-open"
+          class="grid h-11 w-11 place-items-center rounded-xl border border-line bg-surface text-primary transition hover:border-accent/40 md:hidden"
+          aria-label="打开菜单"
+          aria-controls="mobile-drawer"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div
+      id="drawer-backdrop"
+      class="fixed inset-0 z-50 hidden bg-base/70 backdrop-blur-sm md:hidden"
+      aria-hidden="true"
+    ></div>
+
+    <aside
+      id="mobile-drawer"
+      class="fixed right-0 top-0 z-50 hidden h-full w-[82%] max-w-sm translate-x-full border-l border-line bg-surface p-6 shadow-soft transition-transform duration-300 md:hidden"
+      aria-label="移动端导航"
+    >
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-semibold tracking-[0.24em] text-primary">MENU</span>
+        <button
+          id="menu-close"
+          class="grid h-10 w-10 place-items-center rounded-xl border border-line bg-base text-primary transition hover:border-accent/40"
+          aria-label="关闭菜单"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mt-10 flex flex-col gap-3" aria-label="移动端主导航">
+        <a href="#home" class="mobile-nav-link rounded-2xl border border-line bg-base px-5 py-4 text-base text-secondary transition hover:border-accent/40 hover:bg-accentSoft hover:text-primary">首页</a>
+        <a href="#works" class="mobile-nav-link rounded-2xl border border-line bg-base px-5 py-4 text-base text-secondary transition hover:border-accent/40 hover:bg-accentSoft hover:text-primary">作品</a>
+        <a href="#about" class="mobile-nav-link rounded-2xl border border-line bg-base px-5 py-4 text-base text-secondary transition hover:border-accent/40 hover:bg-accentSoft hover:text-primary">关于我</a>
+        <a href="#skills" class="mobile-nav-link rounded-2xl border border-line bg-base px-5 py-4 text-base text-secondary transition hover:border-accent/40 hover:bg-accentSoft hover:text-primary">技能</a>
+        <a href="#experience" class="mobile-nav-link rounded-2xl border border-line bg-base px-5 py-4 text-base text-secondary transition hover:border-accent/40 hover:bg-accentSoft hover:text-primary">经历</a>
+        <a href="#contact" class="mobile-nav-link rounded-2xl border border-accent/30 bg-accentSoft px-5 py-4 text-center text-base text-primary transition hover:shadow-glow">开始合作</a>
+      </nav>
+    </aside>
+
+    <main>
+      <!-- Hero -->
+      <section id="home" class="relative isolate overflow-hidden border-b border-line">
+        <div class="absolute inset-0 -z-10 hero-fallback"></div>
+
+        <video
+          class="absolute inset-0 -z-10 h-full w-full object-cover opacity-45"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="public/images/knox-cover.jpg"
+        >
+          <source src="public/videos/hero-bg.mp4" type="video/mp4" />
+        </video>
+
+        <div class="absolute inset-0 -z-10 bg-gradient-to-b from-base/70 via-base/75 to-base"></div>
+
+        <div
+          class="mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 pb-20 pt-32 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pt-36"
+        >
+          <div class="reveal is-visible">
+            <p
+              class="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-4 py-2 text-xs tracking-[0.18em] text-secondary"
+            >
+              <span class="h-2 w-2 rounded-full bg-accent shadow-glow"></span>
+              UI / UX DESIGNER
+            </p>
+
+            <h1
+              class="max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-5xl lg:text-6xl"
+            >
+              <span class="gradient-text">KNOX</span><br />
+              为数字产品构建清晰、克制、有温度的体验。
+            </h1>
+
+            <p class="mt-6 max-w-2xl text-base leading-8 text-secondary sm:text-lg">
+              我专注于产品界面、设计系统、交互原型与品牌视觉整合，用结构化设计帮助产品建立更顺滑的用户路径。
+            </p>
+
+            <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+              <a
+                href="#works"
+                class="inline-flex items-center justify-center rounded-2xl border border-accent/30 bg-accentSoft px-6 py-4 text-sm font-medium text-primary transition hover:shadow-glow"
+                >查看作品</a
+              >
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center rounded-2xl border border-line bg-surface/80 px-6 py-4 text-sm font-medium text-secondary transition hover:border-accent/40 hover:text-primary"
+                >联系我</a
+              >
+            </div>
+
+            <dl class="mt-12 grid max-w-xl grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-line bg-surface/70 p-4">
+                <dt class="text-xs text-secondary">项目经验</dt>
+                <dd class="mt-2 text-xl font-semibold text-primary">5+</dd>
+              </div>
+              <div class="rounded-2xl border border-line bg-surface/70 p-4">
+                <dt class="text-xs text-secondary">设计系统</dt>
+                <dd class="mt-2 text-xl font-semibold text-primary">10+</dd>
+              </div>
+              <div class="rounded-2xl border border-line bg-surface/70 p-4">
+                <dt class="text-xs text-secondary">协作团队</dt>
+                <dd class="mt-2 text-xl font-semibold text-primary">20+</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="reveal is-visible lg:justify-self-end">
+            <div
+              class="relative mx-auto w-full max-w-md overflow-hidden rounded-[2rem] border border-line bg-surface/70 p-3 shadow-soft backdrop-blur-xl animate-scaleIn"
+            >
+              <div
+                class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
+              ></div>
+
+              <img
+                src="public/images/knox-cover.jpg"
+                alt="KNOX 虚拟人开屏形象"
+                class="h-[420px] w-full rounded-[1.5rem] object-cover object-top sm:h-[520px]"
+                loading="eager"
+                decoding="async"
+              />
+
+              <div
+                class="pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-t from-base/70 via-transparent to-transparent"
+              ></div>
+
+              <div
+                class="absolute bottom-6 left-6 right-6 rounded-2xl border border-line bg-base/75 p-4 backdrop-blur-xl"
+              >
+                <p class="text-xs tracking-[0.18em] text-secondary">VIRTUAL IDENTITY</p>
+                <p class="mt-1 text-lg font-semibold text-primary">KNOX</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Works -->
+      <section id="works" class="border-b border-line bg-base py-24">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="text-xs tracking-[0.22em] text-secondary">SELECTED WORKS</p>
+              <h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">精选作品</h2>
+            </div>
+            <p class="max-w-xl text-sm leading-7 text-secondary">
+              以产品目标为起点，结合用户研究、信息架构、视觉系统与交互细节，输出可落地、可迭代的设计方案。
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            <article
+              class="reveal card-hover group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-5 shadow-soft"
+            >
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#7c8cff]/25 to-transparent opacity-70"></div>
+              <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-line bg-base/70">
+                <div class="grid h-24 w-24 place-items-center rounded-full border border-line bg-surfaceAlt text-2xl font-semibold text-primary shadow-glow transition group-hover:scale-105">N</div>
+              </div>
+              <p class="relative mt-6 text-xs tracking-[0.16em] text-secondary">B 端设计系统</p>
+              <h3 class="relative mt-3 text-xl font-semibold text-primary">Nova Dashboard</h3>
+              <p class="relative mt-3 text-sm leading-7 text-secondary">面向数据团队的后台仪表盘，重构信息层级、筛选流程与可视化组件。</p>
+              <div class="relative mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Design System</span>
+                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Dashboard</span>
+              </div>
+            </article>
+
+            <article
+              class="reveal card-hover group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-5 shadow-soft"
+              style="transition-delay: 90ms"
+            >
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#7dd3fc]/20 to-transparent opacity-70"></div>
+              <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-line bg-base/70">
+                <div class="grid h-24 w-24 place-items-center rounded-full border border-line bg-surfaceAlt text-2xl font-semibold text-primary shadow-glow transition group-hover:scale-105">A</div>
+              </div>
+              <p class="relative mt-6 text-xs tracking-[0.16em] text-secondary">移动端体验设计</p>
+              <h3 class="relative mt-3 text-xl font-semibold text-primary">Aura Mobile App</h3>
+              <p class="relative mt-3 text-sm leading-7 text-secondary">围绕生活方式类 App 的核心路径，优化注册、内容消费与收藏体验。</p>
+              <div class="relative mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Mobile UI</span>
+                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">User Flow</span>
+              </div>
+            </article>
+
+            <article
+              class="reveal card-hover group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-5 shadow-soft"
+              style="transition-delay: 180ms"
+            >
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#f59e0b]/15 to-transparent opacity-70"></div>
+              <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-line bg-base/70">
+                <div class="grid h-24 w-24 place-items-center rounded-full border border-line bg-surfaceAlt text-2xl font-semibold text-primary shadow-glow transition group-hover:scale-105">F</div>
+              </div>
+              <p class="relative mt-6 text-xs tracking-[0.16em] text-secondary">SaaS 产品界面</p>
+              <h3 class="relative mt-3 text-xl font-semibold text-primary">Form Studio</h3>
+              <p class="relative mt-3 text-sm leading-7 text-secondary">设计低门槛表单构建工具，强调拖拽效率、状态反馈与可访问性。</p>
+              <div class="relative mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">SaaS</span>
+                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Interaction</span>
+              </div>
+            </article>
+
+            <article
+              class="reveal card-hover group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-5 shadow-soft"
+              style="transition-delay: 270ms"
+            >
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#a78bfa]/20 to-transparent opacity-70"></div>
+              <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-line bg-base/70">
+                <div class="grid h-24 w-24 place-items-center rounded-full border border-line bg-surfaceAlt text-2xl font-semibold text-primary shadow-glow transition group-hover:scale-105">O</div>
+              </div>
+              <p class="relative mt-6 text-xs tracking-[0.16em] text-secondary">品牌官网设计</p>
+              <h3 class="relative mt-3 text-xl font-semibold text-primary">Orbit Brand Site</h3>
+              <p class="relative mt-3 text-sm leading-7 text-secondary">为创意工作室打造暗黑风官网，统一视觉节奏、滚动叙事与内容模块。</p>
+              <div class="relative mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Web Design</span>
+                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Branding</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="border-b border-line bg-surface py-24">
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div class="reveal">
+            <p class="text-xs tracking-[0.22em] text-secondary">ABOUT ME</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">关于我</h2>
+            <p class="mt-6 text-base leading-8 text-secondary">
+              我是 KNOX，一名 UI/UX 设计师。我相信好的设计不是堆叠视觉元素，而是把复杂问题整理成清晰、自然、可持续的产品体验。
+            </p>
+            <p class="mt-4 text-base leading-8 text-secondary">
+              在项目协作中，我习惯从用户目标、业务目标和开发可行性三个维度出发，通过线框、原型、设计系统和交付规范，让设计真正进入产品实现。
+            </p>
+          </div>
+
+          <div class="reveal grid gap-4">
+            <div class="rounded-[1.5rem] border border-line bg-base p-6 shadow-soft">
+              <p class="text-xs tracking-[0.18em] text-secondary">设计方向</p>
+              <p class="mt-3 text-base leading-7 text-primary">产品体验 / 界面系统 / 交互原型</p>
+            </div>
+            <div class="rounded-[1.5rem] border border-line bg-base p-6 shadow-soft">
+              <p class="text-xs tracking-[0.18em] text-secondary">工作方式</p>
+              <p class="mt-3 text-base leading-7 text-primary">研究驱动、组件化、协作落地</p>
+            </div>
+            <div class="rounded-[1.5rem] border border-line bg-base p-6 shadow-soft">
+              <p class="text-xs tracking-[0.18em] text-secondary">关注领域</p>
+              <p class="mt-3 text-base leading-7 text-primary">SaaS、移动端、数据产品、品牌官网</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="border-b border-line bg-base py-24">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div class="reveal max-w-2xl">
+            <p class="text-xs tracking-[0.22em] text-secondary">SKILLS</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">技能标签</h2>
+            <p class="mt-5 text-sm leading-7 text-secondary">
+              覆盖从需求理解、体验设计、视觉表达，到开发交付的完整设计流程。
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-6 lg:grid-cols-3">
+            <div class="reveal rounded-[1.75rem] border border-line bg-surface p-6 shadow-soft">
+              <h3 class="text-lg font-semibold text-primary">设计能力</h3>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">UI Design</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">UX Research</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Design System</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Interaction Design</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Information Architecture</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Prototyping</span>
+              </div>
+            </div>
+
+            <div class="reveal rounded-[1.75rem] border border-line bg-surface p-6 shadow-soft" style="transition-delay: 100ms">
+              <h3 class="text-lg font-semibold text-primary">工具栈</h3>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Figma</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Framer</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Adobe XD</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Photoshop</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Illustrator</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">After Effects</span>
+              </div>
+            </div>
+
+            <div class="reveal rounded-[1.75rem] border border-line bg-surface p-6 shadow-soft" style="transition-delay: 200ms">
+              <h3 class="text-lg font-semibold text-primary">协作交付</h3>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">User Flow</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Wireframe</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Handoff</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Accessibility</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Responsive Design</span>
+                <span class="rounded-full border border-line bg-base px-4 py-2 text-sm text-secondary">Design Review</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline -->
+      <section id="experience" class="border-b border-line bg-surface py-24">
+        <div class="mx-auto max-w-5xl px-5 md:px-8">
+          <div class="reveal max-w-2xl">
+            <p class="text-xs tracking-[0.22em] text-secondary">EXPERIENCE</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">经历时间线</h2>
+            <p class="mt-5 text-sm leading-7 text-secondary">
+              持续在产品设计、视觉系统和团队协作中积累经验，关注设计如何真正提升产品效率与用户体验。
+            </p>
+          </div>
+
+          <div class="relative mt-14 pl-6 md:pl-0">
+            <div class="absolute left-[7px] top-2 hidden h-full w-px bg-line md:left-1/2 md:block"></div>
+
+            <div class="space-y-8">
+              <article class="reveal relative md:grid md:grid-cols-2 md:gap-10">
+                <div class="absolute left-0 top-7 h-4 w-4 rounded-full border border-accent/50 bg-base shadow-glow md:left-1/2 md:-translate-x-1/2"></div>
+                <div class="ml-8 rounded-[1.5rem] border border-line bg-base p-6 shadow-soft md:ml-0 md:mr-10 md:text-right">
+                  <p class="text-xs tracking-[0.18em] text-secondary">2024 — 现在</p>
+                  <h3 class="mt-3 text-xl font-semibold text-primary">独立 UI/UX 设计师</h3>
+                  <p class="mt-2 text-sm text-accent">Freelance / Product Studio</p>
+                  <p class="mt-4 text-sm leading-7 text-secondary">为 SaaS、移动端和品牌官网提供产品体验设计、设计系统搭建与交互原型服务。</p>
+                </div>
+                <div class="hidden md:block"></div>
+              </article>
+
+              <article class="reveal relative md:grid md:grid-cols-2 md:gap-10 md:[direction:rtl]" style="transition-delay: 100ms">
+                <div class="absolute left-0 top-7 h-4 w-4 rounded-full border border-accent/50 bg-base shadow-glow md:left-1/2 md:-translate-x-1/2"></div>
+                <div class="ml-8 rounded-[1.5rem] border border-line bg-base p-6 shadow-soft md:ml-10 md:[direction:ltr]">
+                  <p class="text-xs tracking-[0.18em] text-secondary">2022 — 2024</p>
+                  <h3 class="mt-3 text-xl font-semibold text-primary">产品设计师</h3>
+                  <p class="mt-2 text-sm text-accent">Digital Product Team</p>
+                  <p class="mt-4 text-sm leading-7 text-secondary">参与 B 端后台、数据看板和移动端产品的核心流程设计，与产品、研发协作完成迭代交付。</p>
+                </div>
+                <div class="hidden md:block"></div>
+              </article>
+
+              <article class="reveal relative md:grid md:grid-cols-2 md:gap-10" style="transition-delay: 200ms">
+                <div class="absolute left-0 top-7 h-4 w-4 rounded-full border border-accent/50 bg-base shadow-glow md:left-1/2 md:-translate-x-1/2"></div>
+                <div class="ml-8 rounded-[1.5rem] border border-line bg-base p-6 shadow-soft md:ml-0 md:mr-10 md:text-right">
+                  <p class="text-xs tracking-[0.18em] text-secondary">2020 — 2022</p>
+                  <h3 class="mt-3 text-xl font-semibold text-primary">视觉 / 交互设计师</h3>
+                  <p class="mt-2 text-sm text-accent">Creative Agency</p>
+                  <p class="mt-4 text-sm leading-7 text-secondary">负责品牌官网、活动页、营销视觉与基础交互设计，积累跨媒介视觉表达能力。</p>
+                </div>
+                <div class="hidden md:block"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="border-b border-line bg-base py-24">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div class="reveal overflow-hidden rounded-[2rem] border border-line bg-surface p-8 shadow-soft md:p-12">
+            <div class="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+              <div>
+                <p class="text-xs tracking-[0.22em] text-secondary">CONTACT</p>
+                <h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">让我们一起做点好设计</h2>
+                <p class="mt-5 max-w-2xl text-sm leading-7 text-secondary">
+                  如果你有产品界面、设计系统、移动端体验或品牌官网相关需求，欢迎联系我。也欢迎交流设计、产品与创意合作。
+                </p>
+                <a
+                  href="mailto:hello@knox.design"
+                  class="mt-8 inline-flex rounded-2xl border border-accent/30 bg-accentSoft px-6 py-4 text-sm font-medium text-primary transition hover:shadow-glow"
+                  >发送邮件</a
+                >
+              </div>
+
+              <div class="grid gap-4">
+                <a href="mailto:hello@knox.design" class="rounded-[1.25rem] border border-line bg-base p-5 transition hover:border-accent/40 hover:bg-accentSoft">
+                  <p class="text-xs tracking-[0.18em] text-secondary">Email</p>
+                  <p class="mt-2 text-base text-primary">hello@knox.design</p>
+                </a>
+                <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="rounded-[1.25rem] border border-line bg-base p-5 transition hover:border-accent/40 hover:bg-accentSoft">
+                  <p class="text-xs tracking-[0.18em] text-secondary">Behance</p>
+                  <p class="mt-2 text-base text-primary">behance.net/knox</p>
+                </a>
+                <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer" class="rounded-[1.25rem] border border-line bg-base p-5 transition hover:border-accent/40 hover:bg-accentSoft">
+                  <p class="text-xs tracking-[0.18em] text-secondary">Dribbble</p>
+                  <p class="mt-2 text-base text-primary">dribbble.com/knox</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface py-10">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-8"
+      >
+        <div>
+          <p class="text-sm font-semibold tracking-[0.24em] text-primary">KNOX</p>
+          <p class="mt-2 text-sm text-secondary">UI/UX Designer Portfolio</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-sm text-secondary">
+          <a href="#home" class="transition hover:text-primary">首页</a>
+          <a href="#works" class="transition hover:text-primary">作品</a>
+          <a href="#contact" class="transition hover:text-primary">联系</a>
+        </div>
+
+        <p class="text-sm text-secondary">© 2026 KNOX. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById('site-header');
+      const openBtn = document.getElementById('menu-open');
+      const closeBtn = document.getElementById('menu-close');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const setDrawer = (open) => {
+        if (!drawer || !backdrop || !openBtn) return;
+
+        if (open) {
+          drawer.classList.remove('hidden');
+          backdrop.classList.remove('hidden');
+          document.body.classList.add('no-scroll');
+
+          requestAnimationFrame(() => {
+            drawer.classList.remove('translate-x-full');
+          });
+
+          openBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          drawer.classList.add('translate-x-full');
+          backdrop.classList.add('hidden');
+          document.body.classList.remove('no-scroll');
+          openBtn.setAttribute('aria-expanded', 'false');
+
+          window.setTimeout(() => {
+            drawer.classList.add('hidden');
+          }, 300);
+        }
+      };
+
+      openBtn?.addEventListener('click', () => setDrawer(true));
+      closeBtn?.addEventListener('click', () => setDrawer(false));
+      backdrop?.addEventListener('click', () => setDrawer(false));
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+
+      window.addEventListener('scroll', () => {
+        if (!header) return;
+
+        if (window.scrollY > 24) {
+          header.classList.add('shadow-soft');
+        } else {
+          header.classList.remove('shadow-soft');
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setDrawer(false);
+      });
+
+      const revealElements = document.querySelectorAll('.reveal');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -60px 0px'
+        }
+      );
+
+      revealElements.forEach((element) => observer.observe(element));
+    </script>
+  </body>
+</html>
