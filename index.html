@@ -112,7 +112,7 @@
             rgba(18, 20, 25, 0.45),
             rgba(18, 20, 25, 0.94)
           ),
-          url('public/images/knox-cover.jpg');
+          url('public/images/knox-cover.png');
         background-size: cover;
         background-position: center;
       }
@@ -159,6 +159,55 @@
   </head>
 
   <body class="bg-base text-primary antialiased">
+<!-- 开屏动画 Preloader -->
+<div
+  id="preloader"
+  class="fixed inset-0 z-[100] flex items-center justify-center bg-base transition-all duration-700 ease-in-out"
+>
+  <div class="relative flex flex-col items-center">
+    <!-- 发光光圈 -->
+    <div
+      class="absolute -inset-8 rounded-full bg-accent/20 blur-3xl animate-pulse"
+    ></div>
+
+    <!-- 虚拟人图片 -->
+    <div
+      class="relative overflow-hidden rounded-[2rem] border border-line shadow-soft animate-scaleIn"
+    >
+      <img
+        src="public/images/knox-cover.png"
+        alt="KNOX"
+        class="h-56 w-44 object-cover object-top sm:h-72 sm:w-56"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-base/60 via-transparent to-transparent"
+      ></div>
+    </div>
+
+    <!-- 名字 -->
+    <p
+      class="relative mt-6 text-2xl font-semibold tracking-[0.3em] text-primary animate-fadeUp"
+    >
+      KNOX
+    </p>
+
+    <!-- 加载条 -->
+    <div
+      class="relative mt-4 h-0.5 w-40 overflow-hidden rounded-full bg-line"
+    >
+      <div
+        id="preloader-bar"
+        class="h-full w-0 bg-accent transition-all duration-300"
+      ></div>
+    </div>
+
+    <p
+      class="relative mt-3 text-xs tracking-[0.2em] text-secondary animate-fadeUp"
+    >
+      LOADING PORTFOLIO
+    </p>
+  </div>
+</div>
     <!-- Header -->
     <header
       id="site-header"
@@ -249,7 +298,7 @@
           loop
           playsinline
           preload="metadata"
-          poster="public/images/knox-cover.jpg"
+          poster="public/images/knox-cover.png"
         >
           <source src="public/videos/hero-bg.mp4" type="video/mp4" />
         </video>
@@ -316,7 +365,7 @@
               ></div>
 
               <img
-                src="public/images/knox-cover.jpg"
+                src="public/images/knox-cover.png"
                 alt="KNOX 虚拟人开屏形象"
                 class="h-[420px] w-full rounded-[1.5rem] object-cover object-top sm:h-[520px]"
                 loading="eager"
@@ -339,88 +388,182 @@
       </section>
 
       <!-- Works -->
-      <section id="works" class="border-b border-line bg-base py-24">
-        <div class="mx-auto max-w-7xl px-5 md:px-8">
-          <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p class="text-xs tracking-[0.22em] text-secondary">SELECTED WORKS</p>
-              <h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">精选作品</h2>
-            </div>
-            <p class="max-w-xl text-sm leading-7 text-secondary">
-              以产品目标为起点，结合用户研究、信息架构、视觉系统与交互细节，输出可落地、可迭代的设计方案。
-            </p>
-          </div>
+      <!-- Works -->
+<section id="works" class="border-b border-line bg-base py-24">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-xs tracking-[0.22em] text-secondary">SELECTED WORKS</p>
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">精选作品</h2>
+      </div>
+      <p class="max-w-xl text-sm leading-7 text-secondary">
+        以角色设定与视觉表达为核心，结合造型设计、材质细节与场景氛围，输出完整且可延展的作品呈现。
+      </p>
+    </div>
 
-          <div class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            <article
-              class="reveal card-hover group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-5 shadow-soft"
-            >
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#7c8cff]/25 to-transparent opacity-70"></div>
-              <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-line bg-base/70">
-                <div class="grid h-24 w-24 place-items-center rounded-full border border-line bg-surfaceAlt text-2xl font-semibold text-primary shadow-glow transition group-hover:scale-105">N</div>
-              </div>
-              <p class="relative mt-6 text-xs tracking-[0.16em] text-secondary">B 端设计系统</p>
-              <h3 class="relative mt-3 text-xl font-semibold text-primary">Nova Dashboard</h3>
-              <p class="relative mt-3 text-sm leading-7 text-secondary">面向数据团队的后台仪表盘，重构信息层级、筛选流程与可视化组件。</p>
-              <div class="relative mt-5 flex flex-wrap gap-2">
-                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Design System</span>
-                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Dashboard</span>
-              </div>
-            </article>
-
-            <article
-              class="reveal card-hover group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-5 shadow-soft"
-              style="transition-delay: 90ms"
-            >
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#7dd3fc]/20 to-transparent opacity-70"></div>
-              <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-line bg-base/70">
-                <div class="grid h-24 w-24 place-items-center rounded-full border border-line bg-surfaceAlt text-2xl font-semibold text-primary shadow-glow transition group-hover:scale-105">A</div>
-              </div>
-              <p class="relative mt-6 text-xs tracking-[0.16em] text-secondary">移动端体验设计</p>
-              <h3 class="relative mt-3 text-xl font-semibold text-primary">Aura Mobile App</h3>
-              <p class="relative mt-3 text-sm leading-7 text-secondary">围绕生活方式类 App 的核心路径，优化注册、内容消费与收藏体验。</p>
-              <div class="relative mt-5 flex flex-wrap gap-2">
-                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Mobile UI</span>
-                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">User Flow</span>
-              </div>
-            </article>
-
-            <article
-              class="reveal card-hover group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-5 shadow-soft"
-              style="transition-delay: 180ms"
-            >
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#f59e0b]/15 to-transparent opacity-70"></div>
-              <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-line bg-base/70">
-                <div class="grid h-24 w-24 place-items-center rounded-full border border-line bg-surfaceAlt text-2xl font-semibold text-primary shadow-glow transition group-hover:scale-105">F</div>
-              </div>
-              <p class="relative mt-6 text-xs tracking-[0.16em] text-secondary">SaaS 产品界面</p>
-              <h3 class="relative mt-3 text-xl font-semibold text-primary">Form Studio</h3>
-              <p class="relative mt-3 text-sm leading-7 text-secondary">设计低门槛表单构建工具，强调拖拽效率、状态反馈与可访问性。</p>
-              <div class="relative mt-5 flex flex-wrap gap-2">
-                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">SaaS</span>
-                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Interaction</span>
-              </div>
-            </article>
-
-            <article
-              class="reveal card-hover group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-5 shadow-soft"
-              style="transition-delay: 270ms"
-            >
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#a78bfa]/20 to-transparent opacity-70"></div>
-              <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-line bg-base/70">
-                <div class="grid h-24 w-24 place-items-center rounded-full border border-line bg-surfaceAlt text-2xl font-semibold text-primary shadow-glow transition group-hover:scale-105">O</div>
-              </div>
-              <p class="relative mt-6 text-xs tracking-[0.16em] text-secondary">品牌官网设计</p>
-              <h3 class="relative mt-3 text-xl font-semibold text-primary">Orbit Brand Site</h3>
-              <p class="relative mt-3 text-sm leading-7 text-secondary">为创意工作室打造暗黑风官网，统一视觉节奏、滚动叙事与内容模块。</p>
-              <div class="relative mt-5 flex flex-wrap gap-2">
-                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Web Design</span>
-                <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">Branding</span>
-              </div>
-            </article>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- 作品 1 -->
+      <article class="reveal group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-soft card-hover">
+        <div class="relative h-72 overflow-hidden">
+          <img src="public/images/work-1.png" alt="Cloud Dress 蓝白裙造型" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent"></div>
+        </div>
+        <div class="relative -mt-16 p-6">
+          <p class="text-xs tracking-[0.16em] text-secondary">CHARACTER DESIGN</p>
+          <h3 class="mt-2 text-xl font-semibold text-primary">Cloud Dress</h3>
+          <p class="mt-3 text-sm leading-7 text-secondary">蓝白叠层裙装造型，强调蝴蝶结、荷叶边与柔软材质的层次表达。</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">造型设计</span>
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">三视图</span>
           </div>
         </div>
-      </section>
+      </article>
+
+      <!-- 作品 2 -->
+      <article class="reveal group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-soft card-hover" style="transition-delay: 90ms">
+        <div class="relative h-72 overflow-hidden">
+          <img src="public/images/work-2.png" alt="Live My Life 视觉拼贴" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent"></div>
+        </div>
+        <div class="relative -mt-16 p-6">
+          <p class="text-xs tracking-[0.16em] text-secondary">VISUAL COLLAGE</p>
+          <h3 class="mt-2 text-xl font-semibold text-primary">Live My Life</h3>
+          <p class="mt-3 text-sm leading-7 text-secondary">多场景拼贴海报，融合排版、贴纸元素与光影氛围的视觉实验。</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">拼贴设计</span>
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">排版</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 作品 3 -->
+      <article class="reveal group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-soft card-hover" style="transition-delay: 180ms">
+        <div class="relative h-72 overflow-hidden">
+          <img src="public/images/work-3.png" alt="Black Academy 黑色学院风" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent"></div>
+        </div>
+        <div class="relative -mt-16 p-6">
+          <p class="text-xs tracking-[0.16em] text-secondary">CHARACTER DESIGN</p>
+          <h3 class="mt-2 text-xl font-semibold text-primary">Black Academy</h3>
+          <p class="mt-3 text-sm leading-7 text-secondary">黑白格纹学院风造型，含替换手型、鞋履与表情部件设定。</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">部件设定</span>
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">三视图</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 作品 4 -->
+      <article class="reveal group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-soft card-hover" style="transition-delay: 90ms">
+        <div class="relative h-72 overflow-hidden">
+          <img src="public/images/work-4.png" alt="Pink Summer 粉色夏日" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent"></div>
+        </div>
+        <div class="relative -mt-16 p-6">
+          <p class="text-xs tracking-[0.16em] text-secondary">CHARACTER DESIGN</p>
+          <h3 class="mt-2 text-xl font-semibold text-primary">Pink Summer</h3>
+          <p class="mt-3 text-sm leading-7 text-secondary">粉色一字肩搭配牛仔短裙，编织包与星星元素点缀夏日感。</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">配色方案</span>
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">配件设计</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 作品 5 -->
+      <article class="reveal group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-soft card-hover" style="transition-delay: 180ms">
+        <div class="relative h-72 overflow-hidden">
+          <img src="public/images/work-5.png" alt="White Ribbon 白色蝴蝶结" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent"></div>
+        </div>
+        <div class="relative -mt-16 p-6">
+          <p class="text-xs tracking-[0.16em] text-secondary">CHARACTER DESIGN</p>
+          <h3 class="mt-2 text-xl font-semibold text-primary">White Ribbon</h3>
+          <p class="mt-3 text-sm leading-7 text-secondary">白色泡泡裙搭配蕾丝长袜，纱质蝴蝶结强化轻盈通透的质感。</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">材质表现</span>
+            <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">三视图</span>
+          </div>
+        </div>
+      </article>
+<!-- 视频作品卡片 -->
+<article class="reveal group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-soft card-hover" style="transition-delay: 270ms">
+  <div class="relative h-72 overflow-hidden bg-black">
+    <!-- 视频标签：自动播放、循环、静音、不显示控制条 -->
+    <video 
+      src="public/videos/work-video-1.mp4" 
+      autoplay 
+      loop 
+      muted 
+      playsinline
+      class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+    ></video>
+    
+    <!-- 视频播放图标装饰 -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="grid h-16 w-16 place-items-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 transition duration-300 group-hover:scale-110 group-hover:bg-accent/80">
+        <svg class="ml-1 h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+    
+    <div class="absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent"></div>
+  </div>
+  <div class="relative -mt-16 p-6">
+    <p class="text-xs tracking-[0.16em] text-secondary">MOTION DESIGN</p>
+    <h3 class="mt-2 text-xl font-semibold text-primary">动态视觉展示</h3>
+    <p class="mt-3 text-sm leading-7 text-secondary">角色动态演绎与镜头运动测试，展现更丰富的视觉张力。</p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">AE/C4D</span>
+      <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">动态设计</span>
+    </div>
+  </div>
+</article>
+<!-- 视频作品卡片 -->
+<article class="reveal group relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-soft card-hover" style="transition-delay: 270ms">
+  <div class="relative h-72 overflow-hidden bg-black">
+    <!-- 视频标签：自动播放、循环、静音、不显示控制条 -->
+    <video 
+      src="public/videos/work-video-2 .mp4" 
+      autoplay 
+      loop 
+      muted 
+      playsinline
+      class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+    ></video>
+    
+    <!-- 视频播放图标装饰 -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="grid h-16 w-16 place-items-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 transition duration-300 group-hover:scale-110 group-hover:bg-accent/80">
+        <svg class="ml-1 h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+    
+    <div class="absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent"></div>
+  </div>
+  <div class="relative -mt-16 p-6">
+    <p class="text-xs tracking-[0.16em] text-secondary">MOTION DESIGN</p>
+    <h3 class="mt-2 text-xl font-semibold text-primary">动态视觉展示</h3>
+    <p class="mt-3 text-sm leading-7 text-secondary">角色动态演绎与镜头运动测试，展现更丰富的视觉张力。</p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">AE/C4D</span>
+      <span class="rounded-full border border-line bg-base/70 px-3 py-1.5 text-xs text-secondary">动态设计</span>
+    </div>
+  </div>
+</article>
+      <!-- 更多作品占位卡 -->
+      <article class="reveal flex min-h-[24rem] flex-col items-center justify-center rounded-[1.75rem] border border-dashed border-line bg-surface/50 p-8 text-center" style="transition-delay: 270ms">
+        <span class="grid h-14 w-14 place-items-center rounded-full border border-line bg-base text-2xl text-accent">+</span>
+        <p class="mt-5 text-lg font-semibold text-primary">更多作品持续更新</p>
+        <p class="mt-3 text-sm leading-7 text-secondary">新的角色设定与视觉实验正在制作中，敬请期待。</p>
+      </article>
+    </div>
+  </div>
+/* 开屏动画滑出 */
+#preloader.slide-up {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+</section>
 
       <!-- About -->
       <section id="about" class="border-b border-line bg-surface py-24">
@@ -615,6 +758,39 @@
     </footer>
 
     <script>
+// ===== 开屏动画控制 =====
+const preloader = document.getElementById('preloader');
+const preloaderBar = document.getElementById('preloader-bar');
+
+// 模拟加载进度条
+let progress = 0;
+const loadInterval = setInterval(() => {
+  progress += Math.random() * 25;
+  if (progress >= 100) {
+    progress = 100;
+    clearInterval(loadInterval);
+  }
+  if (preloaderBar) preloaderBar.style.width = progress + '%';
+}, 200);
+
+// 页面加载完成后，延迟滑出开屏
+window.addEventListener('load', () => {
+  // 确保进度条走完
+  setTimeout(() => {
+    if (preloaderBar) preloaderBar.style.width = '100%';
+  }, 300);
+
+  // 1.8 秒后滑出
+  setTimeout(() => {
+    if (preloader) {
+      preloader.classList.add('slide-up');
+      // 滑出动画结束后隐藏
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 700);
+    }
+  }, 1800);
+});
       const header = document.getElementById('site-header');
       const openBtn = document.getElementById('menu-open');
       const closeBtn = document.getElementById('menu-close');
